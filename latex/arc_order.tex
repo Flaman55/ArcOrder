@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\usepackage{hyperref}
+\def\UrlBreaks{\do\.\do\_\do\/}
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+\sloppy
+
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{ArcOrder: the order of rings by arcs}
+\author{Artur Flamandzki}
+\date{26 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every positive integer $p$ is read as a ring that turns one step per unit of $\mathbb N$. At a
+position $N$ the ring has a marker, $N\bmod p$, and an arc, $\lfloor N/p\rfloor$, the number of full
+turns it has made. This note states four elementary facts about markers and arcs, each proved in
+Lean~4 with Mathlib (\texttt{ArcOrder/Arcs.lean}): markers are strictly ordered inside one arc; the
+Bertrand band $N/2<p\le N$ is a single arc and fully ordered, and no band reaching $N/2$ is; a window
+shorter than a ring meets it at most once and a window at least as long meets it at least once; the
+hits of a window are a union of sequences ordered by arc. An empirical rule for the edge of the
+ordered region, $p^2\approx c\,N\ln p$, is stated separately and is not formalized. The same
+vocabulary is used for an exact search for prime gaps (the scripts of the repository).
+\end{abstract}
+
+\section{Rings, markers, arcs}
+
+\begin{definition}
+For $p\ge1$ and $N\in\mathbb N$, the \emph{marker} of the ring $p$ at $N$ is $N\bmod p$ and its
+\emph{arc} is $\lfloor N/p\rfloor$. Then $N=p\cdot\lfloor N/p\rfloor+(N\bmod p)$.
+\end{definition}
+
+All statements below hold for every positive $p$. Primes are the case drawn by the ring
+visualization of PrimeAtlas.
+
+\section{Order inside one arc}
+
+\begin{theorem}[\lean{ArcOrder.arc_marker_shift}]
+If $p\le p'$ and both rings are in the same arc $k$ at $N$ ($\lfloor N/p\rfloor=\lfloor N/p'\rfloor=k$),
+then $N\bmod p=N\bmod p'+k\,(p'-p)$.
+\end{theorem}
+
+\begin{theorem}[\lean{ArcOrder.arc_marker_strictAnti}]
+If $k\ge1$, $p<p'$ and both rings are in arc $k$ at $N$, then $N\bmod p'<N\bmod p$: inside a
+non-empty arc the markers strictly decrease with the ring.
+\end{theorem}
+
+\section{The Bertrand band}
+
+\begin{theorem}[\lean{ArcOrder.bertrand_arc_one}, \lean{ArcOrder.bertrand_marker},
+\lean{ArcOrder.bertrand_strictAnti}]
+If $p\le N<2p$, the arc of $p$ at $N$ is $1$ and its marker is $N-p$. On the band
+$\{p : N<2p,\ p\le N\}$ the marker is strictly decreasing in $p$.
+\end{theorem}
+
+\begin{theorem}[\lean{ArcOrder.bertrand_band_maximal}]
+For $N\ge4$, $N\bmod\lfloor N/2\rfloor<N\bmod(\lfloor N/2\rfloor+1)$. Hence no band of rings
+reaching down to $\lfloor N/2\rfloor$ is ordered: the Bertrand band is the largest ordered band
+ending at $N$.
+\end{theorem}
+
+\section{Hits in a window}
+
+\begin{theorem}[\lean{ArcOrder.hit_unique}, \lean{ArcOrder.hit_exists}]
+A window $[N,N+L)$ with $L\le p$ contains at most one multiple of $p$; if $0<p\le L$ it contains at
+least one. A ring repeats inside a window only when it is shorter than the window.
+\end{theorem}
+
+\section{Hits as ordered sequences}
+
+\begin{theorem}[\lean{ArcOrder.hit_in_arc}, \lean{ArcOrder.arc_hits_strictMono}]
+Every hit $p\mid n$ is $n=k\,p$ with $k=\lfloor n/p\rfloor$, the arc of $p$ at $n$; for a fixed arc
+$k\ge1$ the hits $k\,p$ are strictly increasing in $p$. The hits of a window are a union of
+sequences, one per arc, each ordered by the ring.
+\end{theorem}
+
+\section{Empirical rule (not formalized)}
+
+Arc $k$ holds about $N/(k^2\ln(N/k))$ primes. In the PrimeAtlas ring view the arcs stay visibly
+ordered while they hold at least $c$ primes; this puts the edge of the disordered band at
+$p^2\approx c\,N\ln p$, with $c\approx28$ fitted at $N=10^4$ and matched at $N=10^3$ and $N=10^5$.
+This is an observation, not a theorem; it is recorded because it has the shape of a square law,
+compared in \cite{why} with the square law that sets the exponent $1/2$ in a Lean proof of the
+Riemann Hypothesis.
+
+\section{Use for prime gaps}
+
+The scripts of the repository (\texttt{scripts/}) use the same vocabulary for an exact search for
+prime gaps: a range is sieved in runs, the large sieving primes are placed arc by arc (the jump gear
+of PrimeAtlas, proved in GearProof), and the gaps are read off the sieve without primality tests.
+Further scripts study which residue classes of a small modulus a gap can start in, and which numbers
+cover the inner points of a gap. They are research tools; their results are not part of the
+formalization.
+
+\section*{Reproducibility}
+Lean v4.35.0, Mathlib v4.35.0; \texttt{lake exe cache get}, \texttt{lake build}. License Apache-2.0.
+The Lean file and this text were written with Claude (Anthropic) under the author's direction; the
+author ran the builds.
+
+\begin{thebibliography}{9}
+\bibitem{why} A. Flamandzki, \emph{Why the Lean proof of the Riemann Hypothesis works, and where its
+exponent $1/2$ is set: a reading in rings and arcs}, draft, 2026.
+\end{thebibliography}
+
+\end{document}

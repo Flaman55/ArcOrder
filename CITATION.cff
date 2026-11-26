@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "ArcOrder: the order of rings by arcs"
+authors:
+  - family-names: Flamandzki
+    given-names: Artur
+license: Apache-2.0
+repository-code: "https://github.com/Flaman55/ArcOrder"
+date-released: 2026-11-26
+keywords:
+  - prime numbers
+  - prime gaps
+  - Lean 4
+  - formalization

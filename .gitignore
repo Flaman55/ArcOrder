@@ -1,0 +1,21 @@
+# Lean build output
+.lake/
+build.log
+cache.log
+
+# LaTeX build output
+latex/*.aux
+latex/*.log
+latex/*.out
+latex/*.fls
+latex/*.fdb_latexmk
+latex/*.synctex.gz
+
+# Compiled helpers, archives and run outputs of the gap scripts
+*.so
+*.zip
+scripts/ziIOmjuP
+scripts/test/
+scripts/test22/
+scripts/share/
+scripts/gpu/
