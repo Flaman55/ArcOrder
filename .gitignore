@@ -19,3 +19,7 @@ scripts/test/
 scripts/test22/
 scripts/share/
 scripts/gpu/
+
+# ArcGap build output
+arcgap/bin/
+__pycache__/

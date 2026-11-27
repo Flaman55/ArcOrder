@@ -1,0 +1,322 @@
+== started Thu Nov 26 16:24:16 CET 2026
+built bin/arcgap_search, bin/arcgap_sieve (sm_120)
+   Scout run: 1e20 min gap 946 active 96.703 s
+   Scout run: 1e21 min gap 992 active 103.875 s
+   Scout run: 1e22 min gap 1040 active 635.860 s
+   Scout run: 3e22 min gap 1062 active 122.750 s
+   Scout run: 1e23 min gap 1086 active 714.673 s
+   Scout run: 1e24 min gap 1134 active 126.953 s
+   Scout run: 1e25 min gap 1182 active 895.531 s
+   Scout run: 1e26 min gap 1228 active 993.406 s
+   Scout run: 1e27 min gap 1276 active 1066.343 s
+   Scout run: 1e28 min gap 1322 active 1204.578 s
+
+######## 1. search on Scout's ranges
+-- 1e20: [100000000000000000000, +100000000000000), gaps >= 946  (16:24)
+search     numbers 1.000e+14  sieve and walk overlapped, wall 431.573 s  total 231.711 G numbers/s  tests 2.647e+11 (1 per 378 numbers, 6.133e+08 tests/s)  launches 110321
+  verdict: every gap listed is proved (ends prime by 13-base MR, a proof below 3.317e24; inner numbers composite by a sieve factor or a failed Fermat test)
+-- 1e21: [1000000000000000000000, +100000000000000), gaps >= 992  (16:31)
+search     numbers 1.000e+14  sieve and walk overlapped, wall 440.817 s  total 226.851 G numbers/s  tests 2.658e+11 (1 per 376 numbers, 6.030e+08 tests/s)  launches 113594
+  verdict: every gap listed is proved (ends prime by 13-base MR, a proof below 3.317e24; inner numbers composite by a sieve factor or a failed Fermat test)
+-- 1e22: [10000000000000000000000, +100000000000000), gaps >= 1040  (16:38)
+search     numbers 1.000e+14  sieve and walk overlapped, wall 456.274 s  total 219.167 G numbers/s  tests 2.655e+11 (1 per 377 numbers, 5.820e+08 tests/s)  launches 116526
+  verdict: every gap listed is proved (ends prime by 13-base MR, a proof below 3.317e24; inner numbers composite by a sieve factor or a failed Fermat test)
+-- 3e22: [30000000000000000000000, +100000000000000), gaps >= 1062  (16:46)
+search     numbers 1.000e+14  sieve and walk overlapped, wall 461.616 s  total 216.630 G numbers/s  tests 2.671e+11 (1 per 374 numbers, 5.787e+08 tests/s)  launches 117171
+  verdict: every gap listed is proved (ends prime by 13-base MR, a proof below 3.317e24; inner numbers composite by a sieve factor or a failed Fermat test)
+-- 1e23: [100000000000000000000000, +100000000000000), gaps >= 1086  (16:54)
+search     numbers 1.000e+14  sieve and walk overlapped, wall 470.045 s  total 212.746 G numbers/s  tests 2.665e+11 (1 per 375 numbers, 5.670e+08 tests/s)  launches 117958
+  verdict: every gap listed is proved (ends prime by 13-base MR, a proof below 3.317e24; inner numbers composite by a sieve factor or a failed Fermat test)
+-- 1e24: [1000000000000000000000000, +100000000000000), gaps >= 1134  (17:02)
+search     numbers 1.000e+14  sieve and walk overlapped, wall 479.031 s  total 208.755 G numbers/s  tests 2.680e+11 (1 per 373 numbers, 5.594e+08 tests/s)  launches 119139
+  verdict: every gap listed is proved (ends prime by 13-base MR, a proof below 3.317e24; inner numbers composite by a sieve factor or a failed Fermat test)
+-- 1e25: [10000000000000000000000000, +100000000000000), gaps >= 1182  (17:10)
+search     numbers 1.000e+14  sieve and walk overlapped, wall 496.125 s  total 201.562 G numbers/s  tests 2.685e+11 (1 per 373 numbers, 5.411e+08 tests/s)  launches 121551
+  verdict: ends are 13-base MR probable primes only (no proof above 3.317e24); inner numbers composite by a sieve factor or a failed Fermat test
+-- 1e26: [100000000000000000000000000, +100000000000000), gaps >= 1228  (17:18)
+search     numbers 1.000e+14  sieve and walk overlapped, wall 509.916 s  total 196.111 G numbers/s  tests 2.693e+11 (1 per 371 numbers, 5.282e+08 tests/s)  launches 124630
+  verdict: ends are 13-base MR probable primes only (no proof above 3.317e24); inner numbers composite by a sieve factor or a failed Fermat test
+-- 1e27: [1000000000000000000000000000, +100000000000000), gaps >= 1276  (17:26)
+search     numbers 1.000e+14  sieve and walk overlapped, wall 534.227 s  total 187.186 G numbers/s  tests 2.698e+11 (1 per 371 numbers, 5.050e+08 tests/s)  launches 127229
+  verdict: ends are 13-base MR probable primes only (no proof above 3.317e24); inner numbers composite by a sieve factor or a failed Fermat test
+-- 1e28: [10000000000000000000000000000, +100000000000000), gaps >= 1322  (17:35)
+search     numbers 1.000e+14  sieve and walk overlapped, wall 563.478 s  total 177.469 G numbers/s  tests 2.705e+11 (1 per 370 numbers, 4.801e+08 tests/s)  launches 128948
+  verdict: ends are 13-base MR probable primes only (no proof above 3.317e24); inner numbers composite by a sieve factor or a failed Fermat test
+
+######## 2. certify the first 1e13 (below 3.317e24)
+-- 1e20  (17:45)
+  certify: 11559356070 anchors, strong MR to the first 12 prime bases (a proof below 3.317e24), 217.434 s of the wall; anchors failing: 0, not stored (buffer full): 0 -> gap list exact and complete
+-- 1e21  (17:49)
+  certify: 11056103125 anchors, strong MR to the first 12 prime bases (a proof below 3.317e24), 211.034 s of the wall; anchors failing: 0, not stored (buffer full): 0 -> gap list exact and complete
+-- 1e22  (17:53)
+  certify: 10542495596 anchors, strong MR to the first 12 prime bases (a proof below 3.317e24), 206.250 s of the wall; anchors failing: 0, not stored (buffer full): 0 -> gap list exact and complete
+-- 3e22  (17:58)
+  certify: 10380753934 anchors, strong MR to the first 12 prime bases (a proof below 3.317e24), 207.270 s of the wall; anchors failing: 0, not stored (buffer full): 0 -> gap list exact and complete
+-- 1e23  (18:02)
+  certify: 10122485349 anchors, strong MR to the first 12 prime bases (a proof below 3.317e24), 206.902 s of the wall; anchors failing: 0, not stored (buffer full): 0 -> gap list exact and complete
+-- 1e24  (18:06)
+  certify: 9754108789 anchors, strong MR to the first 13 prime bases (a proof below 3.317e24), 226.767 s of the wall; anchors failing: 0, not stored (buffer full): 0 -> gap list exact and complete
+-- 1e25: above 3.317e24, no proof by Miller-Rabin bases (sieve below)
+-- 1e26: above 3.317e24, no proof by Miller-Rabin bases (sieve below)
+-- 1e27: above 3.317e24, no proof by Miller-Rabin bases (sieve below)
+-- 1e28: above 3.317e24, no proof by Miller-Rabin bases (sieve below)
+
+######## 3. exact sieve on the first 1e12
+-- 1e20  (18:11)
+primes              21714761893
+GPU time            29.65 s (33.73 G numbers/s): small 1.20, classic 28.12, gear 0.00, scan 0.33
+-- 1e21  (18:11)
+primes              20680578740
+GPU time            37.98 s (26.33 G numbers/s): small 1.20, classic 36.45, gear 0.00, scan 0.32
+-- 1e22  (18:12)
+primes              19740708632
+GPU time            60.99 s (16.39 G numbers/s): small 1.20, classic 46.50, gear 12.97, scan 0.32
+-- 3e22  (18:13)
+primes              19321716014
+GPU time            77.85 s (12.85 G numbers/s): small 1.20, classic 47.71, gear 28.63, scan 0.31
+-- 1e23  (18:14)
+primes              18882417884
+GPU time            98.22 s (10.18 G numbers/s): small 1.20, classic 50.11, gear 46.59, scan 0.31
+-- 1e24  (18:16)
+primes              18095715858
+GPU time            138.50 s (7.22 G numbers/s): small 1.20, classic 58.31, gear 78.68, scan 0.31
+-- 1e25  (18:18)
+primes              17371895992
+GPU time            187.90 s (5.32 G numbers/s): small 1.21, classic 76.57, gear 109.82, scan 0.30
+-- 1e26  (18:21)
+primes              16703663321
+GPU time            358.38 s (2.79 G numbers/s): small 1.21, classic 118.68, gear 238.19, scan 0.30
+-- 1e27  (18:27)
+primes              16084849646
+GPU time            810.97 s (1.23 G numbers/s): small 1.21, classic 222.61, gear 586.85, scan 0.29
+-- 1e28  (18:41)
+primes              15510552975
+GPU time            2264.96 s (0.44 G numbers/s): small 1.21, classic 483.69, gear 1779.77, scan 0.29
+
+# ArcGap on Prime Gap Scout's benchmark ranges
+
+Same GPU, same ranges, same minimum gaps: Scout's own runs (its `Benchmark-Floors.cmd`, 1e14 numbers per floor, merit-20.5 minimum gap) against ArcGap's three tools.
+
+```
+date: 2026-11-26 15:24 UTC
+gpu: NVIDIA GeForce RTX 5070, 621.24, 12227 MiB
+cpu: AMD Ryzen 9 5900X 12-Core Processor
+nvcc: Cuda compilation tools, release 13.3, V13.3.73
+scout results: /mnt/c/Users/Artur/Downloads/PrimeGapScout-1.3.5-Windows-x64/PrimeGapScout/Windows/results
+```
+
+## 1. Search: speed and gap lists
+
+Scout: numbers / its `active_seconds` (worker time, initialization included). ArcGap: numbers / wall time of the whole process (start-up, GPU, Miller-Rabin of the gap ends on the CPU). Gap lists compared over the whole 1e14.
+
+| range | bits | min gap | Scout G/s | ArcGap search G/s | ArcGap / Scout | gaps Scout | gaps ArcGap | lists |
+|---|---|---|---|---|---|---|---|---|
+| 1e20 | 67 | 946 | 1,034.1 | 231.4 | x0.22 | 337 | 337 | identical |
+| 1e21 | 70 | 992 | 962.7 | 226.5 | x0.24 | 398 | 398 | identical |
+| 1e22 | 74 | 1040 | 157.3 | 218.9 | x1.39 | 328 | 328 | identical |
+| 3e22 | 75 | 1062 | 814.7 | 216.3 | x0.27 | 428 | 428 | identical |
+| 1e23 | 77 | 1086 | 139.9 | 212.4 | x1.52 | 446 | 446 | identical |
+| 1e24 | 80 | 1134 | 787.7 | 208.4 | x0.26 | 432 | 432 | identical |
+| 1e25 | 84 | 1182 | 111.7 | 201.2 | x1.80 | 454 | 454 | identical |
+| 1e26 | 87 | 1228 | 100.7 | 195.8 | x1.94 | 405 | 405 | identical |
+| 1e27 | 90 | 1276 | 93.8 | 186.5 | x1.99 | 445 | 445 | identical |
+| 1e28 | 94 | 1322 | 83.0 | 176.9 | x2.13 | 426 | 426 | identical |
+
+Every gap ArcGap lists is proved below 3.317e24: both ends prime by 13-base Miller-Rabin, every inner number composite by a sieve factor or a failed Fermat test. Scout's lists rest on the same kind of tests. Neither search alone proves that no gap was missed.
+
+## 2. Certify: proof that the list is complete (first 1e13 of each range)
+
+`arcgap certify` stores every prime the walk accepts (an anchor) and proves each one by strong Miller-Rabin with the first 12 or 13 prime bases, a proof of primality below 3.317e24; a base-2 pseudoprime taken by the walk is marked composite and the run walked again. With every anchor prime, consecutive anchors are less than the minimum gap apart, so no gap of that size can hide.
+
+| range | ArcGap certify G/s | anchors proved | pseudoprimes caught | verdict | gaps | vs Scout |
+|---|---|---|---|---|---|---|
+| 1e20 | 38.5 | 11,559,356,070 | 0 | gap list exact and complete | 32 | identical |
+| 1e21 | 39.3 | 11,056,103,125 | 0 | gap list exact and complete | 38 | identical |
+| 1e22 | 39.8 | 10,542,495,596 | 0 | gap list exact and complete | 32 | identical |
+| 3e22 | 39.6 | 10,380,753,934 | 0 | gap list exact and complete | 37 | identical |
+| 1e23 | 39.5 | 10,122,485,349 | 0 | gap list exact and complete | 52 | identical |
+| 1e24 | 36.5 | 9,754,108,789 | 0 | gap list exact and complete | 45 | identical |
+| 1e25 | above 3.317e24: no Miller-Rabin proof; see the sieve | | | | | |
+| 1e26 | above 3.317e24: no Miller-Rabin proof; see the sieve | | | | | |
+| 1e27 | above 3.317e24: no Miller-Rabin proof; see the sieve | | | | | |
+| 1e28 | above 3.317e24: no Miller-Rabin proof; see the sieve | | | | | |
+
+## 3. Sieve: exact sieve, no primality tests (first 1e12 of each range)
+
+`arcgap sieve` finds every prime of the range by sieving with all primes up to its square root (PrimeAtlas v7.4's jump gear, on the GPU), so its gap list is exact and complete at any height.
+
+| range | ArcGap sieve G/s (GPU time) | primes | gaps | vs Scout | vs ArcGap search |
+|---|---|---|---|---|---|
+| 1e20 | 33.7 | 21,714,761,893 | 2 | identical | identical |
+| 1e21 | 26.3 | 20,680,578,740 | 3 | identical | identical |
+| 1e22 | 16.4 | 19,740,708,632 | 3 | identical | identical |
+| 3e22 | 12.8 | 19,321,716,014 | 3 | identical | identical |
+| 1e23 | 10.2 | 18,882,417,884 | 1 | identical | identical |
+| 1e24 | 7.22 | 18,095,715,858 | 6 | identical | identical |
+| 1e25 | 5.32 | 17,371,895,992 | 2 | identical | identical |
+| 1e26 | 2.79 | 16,703,663,321 | 1 | identical | identical |
+| 1e27 | 1.23 | 16,084,849,646 | 3 | identical | identical |
+| 1e28 | 0.44 | 15,510,552,975 | 3 | identical | identical |
+
+## Reproduce
+
+```
+cd ArcOrder/arcgap
+./build.sh
+bench/bench_scout.sh <Scout results folder>
+```
+== finished Thu Nov 26 19:18:54 CET 2026
+== started Fri Nov 27 20:00:18 CET 2026
+built bin/arcgap_search, bin/arcgap_sieve (sm_120)
+   Scout run: 1e20 min gap 946 active 96.703 s
+   Scout run: 1e21 min gap 992 active 103.875 s
+   Scout run: 1e22 min gap 1040 active 635.860 s
+   Scout run: 3e22 min gap 1062 active 122.750 s
+   Scout run: 1e23 min gap 1086 active 714.673 s
+   Scout run: 1e24 min gap 1134 active 126.953 s
+   Scout run: 1e25 min gap 1182 active 895.531 s
+   Scout run: 1e26 min gap 1228 active 993.406 s
+   Scout run: 1e27 min gap 1276 active 1066.343 s
+   Scout run: 1e28 min gap 1322 active 1204.578 s
+
+######## 1. search on Scout's ranges
+-- 1e20 done
+-- 1e21 done
+-- 1e22 done
+-- 3e22 done
+-- 1e23 done
+-- 1e24 done
+-- 1e25 done
+-- 1e26 done
+-- 1e27 done
+-- 1e28 done
+
+######## 2. certify the first 1e13 (below 3.317e24)
+-- 1e20 done
+-- 1e21 done
+-- 1e22 done
+-- 3e22 done
+-- 1e23 done
+-- 1e24 done
+-- 1e25: above 3.317e24, no proof by Miller-Rabin bases (sieve below)
+-- 1e26: above 3.317e24, no proof by Miller-Rabin bases (sieve below)
+-- 1e27: above 3.317e24, no proof by Miller-Rabin bases (sieve below)
+-- 1e28: above 3.317e24, no proof by Miller-Rabin bases (sieve below)
+
+######## 3. exact sieve on the first 1e12
+-- 1e20: arcgap_sieve v0.12 result kept as sieve_v0.12_1e20, sieve again with arcgap_sieve v0.13
+-- 1e20  (20:00)
+primes              21714761893
+GPU time            29.47 s (33.93 G numbers/s): small 1.33, classic 27.83, gear 0.00, scan 0.31
+-- 1e21: arcgap_sieve v0.12 result kept as sieve_v0.12_1e21, sieve again with arcgap_sieve v0.13
+-- 1e21  (20:00)
+primes              20680578740
+GPU time            35.82 s (27.92 G numbers/s): small 1.33, classic 34.18, gear 0.00, scan 0.31
+-- 1e22: arcgap_sieve v0.12 result kept as sieve_v0.12_1e22, sieve again with arcgap_sieve v0.13
+-- 1e22  (20:01)
+primes              19740708632
+GPU time            43.08 s (23.21 G numbers/s): small 1.36, classic 41.40, gear 0.00, scan 0.32
+-- 3e22: arcgap_sieve v0.12 result kept as sieve_v0.12_3e22, sieve again with arcgap_sieve v0.13
+-- 3e22  (20:02)
+primes              19321716014
+GPU time            46.65 s (21.43 G numbers/s): small 1.33, classic 45.03, gear 0.00, scan 0.30
+-- 1e23: arcgap_sieve v0.12 result kept as sieve_v0.12_1e23, sieve again with arcgap_sieve v0.13
+-- 1e23  (20:03)
+primes              18882417884
+GPU time            53.23 s (18.79 G numbers/s): small 1.37, classic 51.57, gear 0.00, scan 0.30
+-- 1e24: arcgap_sieve v0.12 result kept as sieve_v0.12_1e24, sieve again with arcgap_sieve v0.13
+-- 1e24  (20:03)
+primes              18095715858
+GPU time            82.91 s (12.06 G numbers/s): small 1.33, classic 60.89, gear 20.40, scan 0.29
+-- 1e25: arcgap_sieve v0.12 result kept as sieve_v0.12_1e25, sieve again with arcgap_sieve v0.13
+-- 1e25  (20:05)
+primes              17371895992
+GPU time            122.70 s (8.15 G numbers/s): small 1.33, classic 63.79, gear 57.30, scan 0.28
+-- 1e26: arcgap_sieve v0.12 result kept as sieve_v0.12_1e26, sieve again with arcgap_sieve v0.13
+-- 1e26  (20:07)
+primes              16703663321
+GPU time            164.89 s (6.06 G numbers/s): small 1.33, classic 70.39, gear 92.89, scan 0.28
+-- 1e27: arcgap_sieve v0.12 result kept as sieve_v0.12_1e27, sieve again with arcgap_sieve v0.13
+-- 1e27  (20:10)
+primes              16084849646
+GPU time            211.65 s (4.72 G numbers/s): small 1.35, classic 84.35, gear 125.67, scan 0.28
+-- 1e28: arcgap_sieve v0.12 result kept as sieve_v0.12_1e28, sieve again with arcgap_sieve v0.13
+-- 1e28  (20:13)
+primes              15510552975
+GPU time            298.77 s (3.35 G numbers/s): small 1.33, classic 117.92, gear 179.24, scan 0.27
+
+# Prime Gap Scout's benchmark ranges, re-run with ArcGap
+
+An independent re-run of Scout's own benchmark (its `Benchmark-Floors.cmd`: 1e14 numbers per floor, merit-20.5 minimum gap) on the same GPU with three different tools, to cross-check the gap lists and to see what each method adds: a jump-walk search, a proof that the list is complete, and an exact sieve.
+
+```
+date: 2026-11-27 19:00 UTC
+gpu: NVIDIA GeForce RTX 5070, 621.24, 12227 MiB
+cpu: AMD Ryzen 9 5900X 12-Core Processor
+nvcc: Cuda compilation tools, release 13.3, V13.3.73
+scout results: /mnt/c/Users/Artur/Downloads/PrimeGapScout-1.3.5-Windows-x64/PrimeGapScout/Windows/results
+```
+
+## 1. Search: gap lists and speed
+
+Scout: numbers / its `active_seconds` (worker time, initialization included). ArcGap: numbers / wall time of the whole process (start-up, GPU, Miller-Rabin of the gap ends on the CPU). Gap lists compared over the whole 1e14.
+
+| range | bits | min gap | gaps Scout | gaps ArcGap | lists | Scout G/s | ArcGap search G/s |
+|---|---|---|---|---|---|---|---|
+| 1e20 | 67 | 946 | 337 | 337 | identical | 1,034.1 | 231.4 |
+| 1e21 | 70 | 992 | 398 | 398 | identical | 962.7 | 226.5 |
+| 1e22 | 74 | 1040 | 328 | 328 | identical | 157.3 | 218.9 |
+| 3e22 | 75 | 1062 | 428 | 428 | identical | 814.7 | 216.3 |
+| 1e23 | 77 | 1086 | 446 | 446 | identical | 139.9 | 212.4 |
+| 1e24 | 80 | 1134 | 432 | 432 | identical | 787.7 | 208.4 |
+| 1e25 | 84 | 1182 | 454 | 454 | identical | 111.7 | 201.2 |
+| 1e26 | 87 | 1228 | 405 | 405 | identical | 100.7 | 195.8 |
+| 1e27 | 90 | 1276 | 445 | 445 | identical | 93.8 | 186.5 |
+| 1e28 | 94 | 1322 | 426 | 426 | identical | 83.0 | 176.9 |
+
+The two searches meet the same gaps everywhere. Their speeds vary differently with the bit width; these are measurements on one card (RTX 5070) only.
+
+Every gap ArcGap lists is proved below 3.317e24: both ends prime by 13-base Miller-Rabin, every inner number composite by a sieve factor or a failed Fermat test. Scout's lists rest on the same kind of tests. Neither search alone proves that no gap was missed.
+
+## 2. Certify: proof that the list is complete (first 1e13 of each range)
+
+`arcgap certify` stores every prime the walk accepts (an anchor) and proves each one by strong Miller-Rabin with the first 12 or 13 prime bases, a proof of primality below 3.317e24; a base-2 pseudoprime taken by the walk is marked composite and the run walked again. With every anchor prime, consecutive anchors are less than the minimum gap apart, so no gap of that size can hide.
+
+| range | ArcGap certify G/s | anchors proved | pseudoprimes caught | verdict | gaps | vs Scout |
+|---|---|---|---|---|---|---|
+| 1e20 | 38.5 | 11,559,356,070 | 0 | gap list exact and complete | 32 | identical |
+| 1e21 | 39.3 | 11,056,103,125 | 0 | gap list exact and complete | 38 | identical |
+| 1e22 | 39.8 | 10,542,495,596 | 0 | gap list exact and complete | 32 | identical |
+| 3e22 | 39.6 | 10,380,753,934 | 0 | gap list exact and complete | 37 | identical |
+| 1e23 | 39.5 | 10,122,485,349 | 0 | gap list exact and complete | 52 | identical |
+| 1e24 | 36.5 | 9,754,108,789 | 0 | gap list exact and complete | 45 | identical |
+| 1e25 | above 3.317e24: no Miller-Rabin proof; see the sieve | | | | | |
+| 1e26 | above 3.317e24: no Miller-Rabin proof; see the sieve | | | | | |
+| 1e27 | above 3.317e24: no Miller-Rabin proof; see the sieve | | | | | |
+| 1e28 | above 3.317e24: no Miller-Rabin proof; see the sieve | | | | | |
+
+## 3. Sieve: exact sieve, no primality tests (first 1e12 of each range)
+
+`arcgap sieve` finds every prime of the range by sieving with all primes up to its square root (PrimeAtlas v7.4's jump gear, on the GPU), so its gap list is exact and complete at any height. Since v0.13 one GPU run is as long as the card's memory allows, at most 2.6e11 numbers: each run pays the gear once for every prime up to the square root, so on high floors long runs are much faster. Where an earlier v0.12 run (runs of 3e10) is kept, its speed is shown, and its prime count must be the same.
+
+| range | runs | ArcGap sieve G/s (GPU time) | v0.12, 3e10 runs | primes | gaps | vs Scout | vs ArcGap search |
+|---|---|---|---|---|---|---|---|
+| 1e20 | 4 x 2.50e+11 | 33.9 | 33.7 | 21,714,761,893 | 2 | identical | identical |
+| 1e21 | 4 x 2.50e+11 | 27.9 | 26.3 | 20,680,578,740 | 3 | identical | identical |
+| 1e22 | 4 x 2.50e+11 | 23.2 | 16.4 | 19,740,708,632 | 3 | identical | identical |
+| 3e22 | 4 x 2.50e+11 | 21.4 | 12.8 | 19,321,716,014 | 3 | identical | identical |
+| 1e23 | 4 x 2.50e+11 | 18.8 | 10.2 | 18,882,417,884 | 1 | identical | identical |
+| 1e24 | 4 x 2.50e+11 | 12.1 | 7.22 | 18,095,715,858 | 6 | identical | identical |
+| 1e25 | 4 x 2.50e+11 | 8.15 | 5.32 | 17,371,895,992 | 2 | identical | identical |
+| 1e26 | 4 x 2.50e+11 | 6.06 | 2.79 | 16,703,663,321 | 1 | identical | identical |
+| 1e27 | 4 x 2.50e+11 | 4.72 | 1.23 | 16,084,849,646 | 3 | identical | identical |
+| 1e28 | 4 x 2.50e+11 | 3.35 | 0.44 | 15,510,552,975 | 3 | identical | identical |
+
+## Reproduce
+
+```
+cd ArcOrder/arcgap
+./build.sh
+bench/bench_scout.sh <Scout results folder>
+```
+== finished Fri Nov 27 20:18:42 CET 2026

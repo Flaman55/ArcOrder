@@ -1,0 +1,17 @@
+#!/bin/bash
+# arcgap -- one entry point for the three tools:
+#   arcgap search  --start N --length L [--min-gap G|auto] [--out FILE] ...   gap search
+#   arcgap certify --start N --length L [--min-gap G|auto] [--out FILE] ...   search + proof of completeness
+#   arcgap sieve   --start N --length L [--min-gap G|auto] [--out DIR]  ...   exact sieve
+#   arcgap selftest                                                            arithmetic self-test
+# Build first: ./build.sh (in this folder).
+HERE="$(cd "$(dirname "$0")" && pwd)"
+B="$HERE/bin"
+cmd="$1"; shift
+case "$cmd" in
+    search)   exec "$B/arcgap_search" --mode search "$@" ;;
+    certify)  exec "$B/arcgap_search" --mode search --certify "$@" ;;
+    sieve)    exec "$B/arcgap_sieve" "$@" ;;
+    selftest) exec "$B/arcgap_search" --mode selftest ;;
+    *) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+esac

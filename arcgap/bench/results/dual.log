@@ -1,0 +1,730 @@
+== started Fri Nov 27 12:56:37 CET 2026
+CPU NODE SOCKET CORE L1d:L1i:L2:L3 ONLINE
+  0    0      0    0 0:0:0:0          yes
+  1    0      0    0 0:0:0:0          yes
+  2    0      0    1 1:1:1:0          yes
+  3    0      0    1 1:1:1:0          yes
+  4    0      0    2 2:2:2:0          yes
+  5    0      0    2 2:2:2:0          yes
+  6    0      0    3 3:3:3:0          yes
+  7    0      0    3 3:3:3:0          yes
+  8    0      0    4 4:4:4:0          yes
+  9    0      0    4 4:4:4:0          yes
+ 10    0      0    5 5:5:5:0          yes
+ 11    0      0    5 5:5:5:0          yes
+ 12    0      0    6 6:6:6:0          yes
+ 13    0      0    6 6:6:6:0          yes
+ 14    0      0    7 7:7:7:0          yes
+ 15    0      0    7 7:7:7:0          yes
+ 16    0      0    8 8:8:8:0          yes
+ 17    0      0    8 8:8:8:0          yes
+ 18    0      0    9 9:9:9:0          yes
+ 19    0      0    9 9:9:9:0          yes
+ 20    0      0   10 10:10:10:0       yes
+ 21    0      0   10 10:10:10:0       yes
+ 22    0      0   11 11:11:11:0       yes
+ 23    0      0   11 11:11:11:0       yes
+built bin/arcgap_search, bin/arcgap_sieve (sm_120)
+
+######## 1. same windows from the GPU path and from prime_sieve_v7_4.py (floor 25, 0..2999)
+[=] gpu: 1 chunks, 3.000e+10 numbers (100%), 521,206,283 primes
+[=] gpu: 3.000e+10 numbers in 13.2 s wall -> 2.279 G numbers/s, 521,206,283 primes
+[=] cpu: 1 chunks, 3.000e+10 numbers (100%), 521,206,283 primes
+[=] cpu: 3.000e+10 numbers in 31.1 s wall -> 0.964 G numbers/s, 521,206,283 primes
+floor 25: 3000 windows in A, 3000 in B, 3000 in both, 3000 identical, 0 differ, 0 only in A, 0 only in B
+
+######## 2. count only: GPU alone, CPU alone, dual
+
+-- --portal /tmp/atlas_dual_bench --floor 22 --first 0 --last 99999 --mode gpu --write 0
+[*] floor 22, windows 0..99999 (1.000e+12 numbers), mode gpu, write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[=] gpu: 34 chunks, 1.000e+12 numbers (100%), 19,740,708,632 primes
+[=] gpu: 1.000e+12 numbers in 114.4 s wall -> 8.742 G numbers/s, 19,740,708,632 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 22 --first 0 --last 99999 --mode cpu --write 0
+[*] floor 22, windows 0..99999 (1.000e+12 numbers), mode cpu, write 0; GPU side on CPUs [22, 23], CPU engine on 24 CPUs
+[=] cpu: 10 chunks, 1.000e+12 numbers (100%), 19,740,708,632 primes
+[=] cpu: 1.000e+12 numbers in 208.9 s wall -> 4.787 G numbers/s, 19,740,708,632 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 22 --first 0 --last 99999 --mode dual --write 0
+[*] floor 22, windows 0..99999 (1.000e+12 numbers), mode dual, write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[=] gpu: 21 chunks, 6.042e+11 numbers (60%), 11,927,953,480 primes
+[=] cpu: 4 chunks, 3.958e+11 numbers (40%), 7,812,755,152 primes
+[=] dual: 1.000e+12 numbers in 89.6 s wall -> 11.162 G numbers/s, 19,740,708,632 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 25 --first 0 --last 39999 --mode gpu --write 0
+[*] floor 25, windows 0..39999 (4.000e+11 numbers), mode gpu, write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[=] gpu: 14 chunks, 4.000e+11 numbers (100%), 6,948,708,429 primes
+[=] gpu: 4.000e+11 numbers in 131.3 s wall -> 3.046 G numbers/s, 6,948,708,429 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 25 --first 0 --last 39999 --mode cpu --write 0
+[*] floor 25, windows 0..39999 (4.000e+11 numbers), mode cpu, write 0; GPU side on CPUs [22, 23], CPU engine on 24 CPUs
+[=] cpu: 4 chunks, 4.000e+11 numbers (100%), 6,948,708,429 primes
+[=] cpu: 4.000e+11 numbers in 267.6 s wall -> 1.495 G numbers/s, 6,948,708,429 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 25 --first 0 --last 39999 --mode dual --write 0
+[*] floor 25, windows 0..39999 (4.000e+11 numbers), mode dual, write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[=] gpu: 10 chunks, 2.708e+11 numbers (68%), 4,703,940,063 primes
+[=] cpu: 2 chunks, 1.292e+11 numbers (32%), 2,244,768,366 primes
+[=] dual: 4.000e+11 numbers in 103.1 s wall -> 3.880 G numbers/s, 6,948,708,429 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 28 --first 0 --last 19999 --mode gpu --write 0
+[*] floor 28, windows 0..19999 (2.000e+11 numbers), mode gpu, write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[=] gpu: 7 chunks, 2.000e+11 numbers (100%), 3,102,096,554 primes
+[=] gpu: 2.000e+11 numbers in 857.4 s wall -> 0.233 G numbers/s, 3,102,096,554 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 28 --first 0 --last 19999 --mode cpu --write 0
+[*] floor 28, windows 0..19999 (2.000e+11 numbers), mode cpu, write 0; GPU side on CPUs [22, 23], CPU engine on 24 CPUs
+[=] cpu: 2 chunks, 2.000e+11 numbers (100%), 3,102,096,554 primes
+[=] cpu: 2.000e+11 numbers in 436.4 s wall -> 0.458 G numbers/s, 3,102,096,554 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 28 --first 0 --last 19999 --mode dual --write 0
+[*] floor 28, windows 0..19999 (2.000e+11 numbers), mode dual, write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[=] gpu: 3 chunks, 7.366e+10 numbers (37%), 1,142,498,566 primes
+[=] cpu: 2 chunks, 1.263e+11 numbers (63%), 1,959,597,988 primes
+[=] dual: 2.000e+11 numbers in 386.2 s wall -> 0.518 G numbers/s, 3,102,096,554 primes
+
+######## 3. with files: floor 25, 1e11 numbers
+
+-- --portal /tmp/atlas_dual_bench --floor 25 --first 0 --last 9999 --mode cpu --write 1
+[*] floor 25, windows 0..9999 (1.000e+11 numbers), mode cpu, write 1; GPU side on CPUs [22, 23], CPU engine on 24 CPUs
+[=] cpu: 1 chunks, 1.000e+11 numbers (100%), 1,737,208,297 primes
+[=] cpu: 1.000e+11 numbers in 71.3 s wall -> 1.403 G numbers/s, 1,737,208,297 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 25 --first 0 --last 9999 --mode dual --write 1
+[*] floor 25, windows 0..9999 (1.000e+11 numbers), mode dual, write 1; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[=] cpu: 1 chunks, 1.000e+11 numbers (100%), 1,737,208,297 primes
+[=] dual: 1.000e+11 numbers in 71.7 s wall -> 1.394 G numbers/s, 1,737,208,297 primes
+== finished Fri Nov 27 13:43:10 CET 2026
+== started Fri Nov 27 13:55:58 CET 2026
+CPU NODE SOCKET CORE L1d:L1i:L2:L3 ONLINE
+  0    0      0    0 0:0:0:0          yes
+  1    0      0    0 0:0:0:0          yes
+  2    0      0    1 1:1:1:0          yes
+  3    0      0    1 1:1:1:0          yes
+  4    0      0    2 2:2:2:0          yes
+  5    0      0    2 2:2:2:0          yes
+  6    0      0    3 3:3:3:0          yes
+  7    0      0    3 3:3:3:0          yes
+  8    0      0    4 4:4:4:0          yes
+  9    0      0    4 4:4:4:0          yes
+ 10    0      0    5 5:5:5:0          yes
+ 11    0      0    5 5:5:5:0          yes
+ 12    0      0    6 6:6:6:0          yes
+ 13    0      0    6 6:6:6:0          yes
+ 14    0      0    7 7:7:7:0          yes
+ 15    0      0    7 7:7:7:0          yes
+ 16    0      0    8 8:8:8:0          yes
+ 17    0      0    8 8:8:8:0          yes
+ 18    0      0    9 9:9:9:0          yes
+ 19    0      0    9 9:9:9:0          yes
+ 20    0      0   10 10:10:10:0       yes
+ 21    0      0   10 10:10:10:0       yes
+ 22    0      0   11 11:11:11:0       yes
+ 23    0      0   11 11:11:11:0       yes
+built bin/arcgap_search, bin/arcgap_sieve (sm_120)
+
+######## 1. same windows from the GPU path and from prime_sieve_v7_4.py (floor 25, 0..2999)
+[=] gpu: 1 chunks, 3.000e+10 numbers (100%), 521,206,283 primes
+[=] gpu: 3.000e+10 numbers in 10.0 s wall -> 3.002 G numbers/s, 521,206,283 primes
+[=] cpu: 1 chunks, 3.000e+10 numbers (100%), 521,206,283 primes
+[=] cpu: 3.000e+10 numbers in 30.8 s wall -> 0.974 G numbers/s, 521,206,283 primes
+floor 25: 3000 windows in A, 3000 in B, 3000 in both, 3000 identical, 0 differ, 0 only in A, 0 only in B
+
+######## 2. count only, 1e11 numbers per floor: GPU alone, CPU alone, dual
+
+-- --portal /tmp/atlas_dual_bench --floor 22 --first 0 --last 9999 --mode gpu --write 0
+[*] floor 22, windows 0..9999 (1.000e+11 numbers), mode gpu, write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[=] gpu: 4 chunks, 1.000e+11 numbers (100%), 1,974,057,086 primes
+[=] gpu: 1.000e+11 numbers in 10.3 s wall -> 9.677 G numbers/s, 1,974,057,086 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 22 --first 0 --last 9999 --mode cpu --write 0
+[*] floor 22, windows 0..9999 (1.000e+11 numbers), mode cpu, write 0; GPU side on CPUs [22, 23], CPU engine on 24 CPUs
+[=] cpu: 1 chunks, 1.000e+11 numbers (100%), 1,974,057,086 primes
+[=] cpu: 1.000e+11 numbers in 19.0 s wall -> 5.273 G numbers/s, 1,974,057,086 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 22 --first 0 --last 9999 --mode dual --write 0
+[*] floor 22, windows 0..9999 (1.000e+11 numbers), mode dual, write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[=] gpu: 3 chunks, 7.803e+10 numbers (78%), 1,540,347,156 primes
+[=] cpu: 1 chunks, 2.197e+10 numbers (22%), 433,709,930 primes
+[=] dual: 1.000e+11 numbers in 10.0 s wall -> 10.017 G numbers/s, 1,974,057,086 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 25 --first 0 --last 9999 --mode gpu --write 0
+[*] floor 25, windows 0..9999 (1.000e+11 numbers), mode gpu, write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[=] gpu: 4 chunks, 1.000e+11 numbers (100%), 1,737,208,297 primes
+[=] gpu: 1.000e+11 numbers in 24.8 s wall -> 4.029 G numbers/s, 1,737,208,297 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 25 --first 0 --last 9999 --mode cpu --write 0
+[*] floor 25, windows 0..9999 (1.000e+11 numbers), mode cpu, write 0; GPU side on CPUs [22, 23], CPU engine on 24 CPUs
+[=] cpu: 1 chunks, 1.000e+11 numbers (100%), 1,737,208,297 primes
+[=] cpu: 1.000e+11 numbers in 62.6 s wall -> 1.597 G numbers/s, 1,737,208,297 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 25 --first 0 --last 9999 --mode dual --write 0
+[*] floor 25, windows 0..9999 (1.000e+11 numbers), mode dual, write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[=] gpu: 3 chunks, 7.850e+10 numbers (78%), 1,363,740,664 primes
+[=] cpu: 1 chunks, 2.150e+10 numbers (22%), 373,467,633 primes
+[=] dual: 1.000e+11 numbers in 26.2 s wall -> 3.812 G numbers/s, 1,737,208,297 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 28 --first 0 --last 9999 --mode gpu --write 0
+[*] floor 28, windows 0..9999 (1.000e+11 numbers), mode gpu, write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[=] gpu: 4 chunks, 1.000e+11 numbers (100%), 1,551,074,651 primes
+[=] gpu: 1.000e+11 numbers in 267.2 s wall -> 0.374 G numbers/s, 1,551,074,651 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 28 --first 0 --last 9999 --mode cpu --write 0
+[*] floor 28, windows 0..9999 (1.000e+11 numbers), mode cpu, write 0; GPU side on CPUs [22, 23], CPU engine on 24 CPUs
+[=] cpu: 1 chunks, 1.000e+11 numbers (100%), 1,551,074,651 primes
+[=] cpu: 1.000e+11 numbers in 216.3 s wall -> 0.462 G numbers/s, 1,551,074,651 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 28 --first 0 --last 9999 --mode dual --write 0
+[*] floor 28, windows 0..9999 (1.000e+11 numbers), mode dual, write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[=] gpu: 2 chunks, 5.163e+10 numbers (52%), 800,793,172 primes
+[=] cpu: 1 chunks, 4.837e+10 numbers (48%), 750,281,479 primes
+[=] dual: 1.000e+11 numbers in 177.7 s wall -> 0.563 G numbers/s, 1,551,074,651 primes
+
+######## 3. with files: floor 25, 1e11 numbers
+
+-- --portal /tmp/atlas_dual_bench --floor 25 --first 0 --last 9999 --mode cpu --write 1
+[*] floor 25, windows 0..9999 (1.000e+11 numbers), mode cpu, write 1; GPU side on CPUs [22, 23], CPU engine on 24 CPUs
+[=] cpu: 1 chunks, 1.000e+11 numbers (100%), 1,737,208,297 primes
+[=] cpu: 1.000e+11 numbers in 70.7 s wall -> 1.414 G numbers/s, 1,737,208,297 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 25 --first 0 --last 9999 --mode dual --write 1
+[*] floor 25, windows 0..9999 (1.000e+11 numbers), mode dual, write 1; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[=] gpu: 3 chunks, 7.850e+10 numbers (78%), 1,363,740,664 primes
+[=] cpu: 1 chunks, 2.150e+10 numbers (22%), 373,467,633 primes
+[=] dual: 1.000e+11 numbers in 28.1 s wall -> 3.561 G numbers/s, 1,737,208,297 primes
+== finished Fri Nov 27 14:12:02 CET 2026
+== started Fri Nov 27 14:31:10 CET 2026
+CPU NODE SOCKET CORE L1d:L1i:L2:L3 ONLINE
+  0    0      0    0 0:0:0:0          yes
+  1    0      0    0 0:0:0:0          yes
+  2    0      0    1 1:1:1:0          yes
+  3    0      0    1 1:1:1:0          yes
+  4    0      0    2 2:2:2:0          yes
+  5    0      0    2 2:2:2:0          yes
+  6    0      0    3 3:3:3:0          yes
+  7    0      0    3 3:3:3:0          yes
+  8    0      0    4 4:4:4:0          yes
+  9    0      0    4 4:4:4:0          yes
+ 10    0      0    5 5:5:5:0          yes
+ 11    0      0    5 5:5:5:0          yes
+ 12    0      0    6 6:6:6:0          yes
+ 13    0      0    6 6:6:6:0          yes
+ 14    0      0    7 7:7:7:0          yes
+ 15    0      0    7 7:7:7:0          yes
+ 16    0      0    8 8:8:8:0          yes
+ 17    0      0    8 8:8:8:0          yes
+ 18    0      0    9 9:9:9:0          yes
+ 19    0      0    9 9:9:9:0          yes
+ 20    0      0   10 10:10:10:0       yes
+ 21    0      0   10 10:10:10:0       yes
+ 22    0      0   11 11:11:11:0       yes
+ 23    0      0   11 11:11:11:0       yes
+built bin/arcgap_search, bin/arcgap_sieve (sm_120)
+
+######## 1. same windows from the GPU path and from prime_sieve_v7_4.py (floor 25, 0..2999)
+[=] gpu: 1 chunks, 3.000e+10 numbers (100%), 521,206,283 primes
+[=] gpu: 3.000e+10 numbers in 9.9 s wall -> 3.030 G numbers/s, 521,206,283 primes
+[=] cpu: 1 chunks, 3.000e+10 numbers (100%), 521,206,283 primes
+[=] cpu: 3.000e+10 numbers in 33.5 s wall -> 0.897 G numbers/s, 521,206,283 primes
+floor 25: 3000 windows in A, 3000 in B, 3000 in both, 3000 identical, 0 differ, 0 only in A, 0 only in B
+
+######## 2. dual, queue of 1e11 pieces, 3e11 numbers per floor, count only
+
+-- --portal /tmp/atlas_dual_bench --floor 22 --first 0 --last 29999 --mode dual --sched queue --write 0
+[*] floor 22, windows 0..29999 (3.000e+11 numbers), mode dual (queue, piece 10000), write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[gpu] windows 10000..19999: sieve 4.47 s (22.371 G/s), 1,974,103,752 primes, 12.13 s in all
+[gpu] windows 20000..29999: sieve 4.45 s (22.472 G/s), 1,974,107,379 primes, 8.54 s in all
+[cpu] windows 0..9999: sieve 20.33 s (4.919 G/s), 1,974,057,086 primes, 22.02 s in all
+[=] gpu: 2 chunks, 2.000e+11 numbers (67%), 3,948,211,131 primes
+[=] cpu: 1 chunks, 1.000e+11 numbers (33%), 1,974,057,086 primes
+[=] dual: 3.000e+11 numbers in 22.0 s wall -> 13.624 G numbers/s, 5,922,268,217 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 25 --first 0 --last 29999 --mode dual --sched queue --write 0
+[*] floor 25, windows 0..29999 (3.000e+11 numbers), mode dual (queue, piece 10000), write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[gpu] windows 10000..19999: sieve 14.76 s (6.775 G/s), 1,737,176,814 primes, 21.20 s in all
+[gpu] windows 20000..29999: sieve 14.61 s (6.845 G/s), 1,737,150,281 primes, 20.79 s in all
+[cpu] windows 0..9999: sieve 66.75 s (1.498 G/s), 1,737,208,297 primes, 68.40 s in all
+[=] gpu: 2 chunks, 2.000e+11 numbers (67%), 3,474,327,095 primes
+[=] cpu: 1 chunks, 1.000e+11 numbers (33%), 1,737,208,297 primes
+[=] dual: 3.000e+11 numbers in 68.4 s wall -> 4.386 G numbers/s, 5,211,535,392 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 28 --first 0 --last 29999 --mode dual --sched queue --write 0
+[*] floor 28, windows 0..29999 (3.000e+11 numbers), mode dual (queue, piece 10000), write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[gpu] windows 10000..19999: sieve 68.55 s (1.459 G/s), 1,551,021,903 primes, 74.09 s in all
+[gpu] windows 20000..29999: sieve 68.30 s (1.464 G/s), 1,551,081,846 primes, 73.74 s in all
+[cpu] windows 0..9999: sieve 225.67 s (0.443 G/s), 1,551,074,651 primes, 227.58 s in all
+[=] gpu: 2 chunks, 2.000e+11 numbers (67%), 3,102,103,749 primes
+[=] cpu: 1 chunks, 1.000e+11 numbers (33%), 1,551,074,651 primes
+[=] dual: 3.000e+11 numbers in 227.6 s wall -> 1.318 G numbers/s, 4,653,178,400 primes
+
+######## 3. with files: floor 25, 3e11 numbers, queue
+
+-- --portal /tmp/atlas_dual_bench --floor 25 --first 0 --last 29999 --mode dual --sched queue --write 1
+[*] floor 25, windows 0..29999 (3.000e+11 numbers), mode dual (queue, piece 10000), write 1; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[gpu] windows 10000..19999: sieve 14.93 s (6.698 G/s), 1,737,176,814 primes, 20.62 s in all
+[gpu] windows 20000..29999: sieve 14.63 s (6.835 G/s), 1,737,150,281 primes, 20.58 s in all
+[cpu] windows 0..9999: sieve 65.34 s (1.530 G/s), 1,737,208,297 primes, 74.32 s in all
+[=] gpu: 2 chunks, 2.000e+11 numbers (67%), 3,474,327,095 primes
+[=] cpu: 1 chunks, 1.000e+11 numbers (33%), 1,737,208,297 primes
+[=] dual: 3.000e+11 numbers in 74.3 s wall -> 4.036 G numbers/s, 5,211,535,392 primes
+== finished Fri Nov 27 14:38:36 CET 2026
+== started Fri Nov 27 14:54:13 CET 2026
+CPU NODE SOCKET CORE L1d:L1i:L2:L3 ONLINE
+  0    0      0    0 0:0:0:0          yes
+  1    0      0    0 0:0:0:0          yes
+  2    0      0    1 1:1:1:0          yes
+  3    0      0    1 1:1:1:0          yes
+  4    0      0    2 2:2:2:0          yes
+  5    0      0    2 2:2:2:0          yes
+  6    0      0    3 3:3:3:0          yes
+  7    0      0    3 3:3:3:0          yes
+  8    0      0    4 4:4:4:0          yes
+  9    0      0    4 4:4:4:0          yes
+ 10    0      0    5 5:5:5:0          yes
+ 11    0      0    5 5:5:5:0          yes
+ 12    0      0    6 6:6:6:0          yes
+ 13    0      0    6 6:6:6:0          yes
+ 14    0      0    7 7:7:7:0          yes
+ 15    0      0    7 7:7:7:0          yes
+ 16    0      0    8 8:8:8:0          yes
+ 17    0      0    8 8:8:8:0          yes
+ 18    0      0    9 9:9:9:0          yes
+ 19    0      0    9 9:9:9:0          yes
+ 20    0      0   10 10:10:10:0       yes
+ 21    0      0   10 10:10:10:0       yes
+ 22    0      0   11 11:11:11:0       yes
+ 23    0      0   11 11:11:11:0       yes
+               total        used        free      shared  buff/cache   available
+Mem:              47           1          44           0           1          45
+Swap:             48           0          48
+Filesystem      Size  Used Avail Use% Mounted on
+none             24G     0   24G   0% /dev/shm
+tmpfs            24G   56K   24G   1% /tmp
+name, memory.total [MiB], memory.free [MiB]
+NVIDIA GeForce RTX 5070, 12227 MiB, 9676 MiB
+built bin/arcgap_search, bin/arcgap_sieve (sm_120)
+
+######## 1. same windows from the GPU path and from prime_sieve_v7_4.py (floor 25, 0..2999)
+Traceback (most recent call last):
+  File "/mnt/h/OneDrive/RelationalMathematics/ArcOrder/arcgap/atlas/atlas_dual.py", line 357, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/h/OneDrive/RelationalMathematics/ArcOrder/arcgap/atlas/atlas_dual.py", line 317, in main
+    pc = prior(PRIOR_CPU, a.floor) * (a.cpu_threads or len(cpu_cpus)) / 24
+               ^^^^^^^^^
+NameError: name 'PRIOR_CPU' is not defined. Did you mean: 'PRIOR_GPU'?
+Traceback (most recent call last):
+  File "/mnt/h/OneDrive/RelationalMathematics/ArcOrder/arcgap/atlas/atlas_dual.py", line 357, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/h/OneDrive/RelationalMathematics/ArcOrder/arcgap/atlas/atlas_dual.py", line 317, in main
+    pc = prior(PRIOR_CPU, a.floor) * (a.cpu_threads or len(cpu_cpus)) / 24
+               ^^^^^^^^^
+NameError: name 'PRIOR_CPU' is not defined. Did you mean: 'PRIOR_GPU'?
+floor 25: 0 windows in A, 0 in B, 0 in both, 0 identical, 0 differ, 0 only in A, 0 only in B
+
+######## 2. the same for one long GPU run (floor 28, 0..9999 = 1e11 numbers)
+Traceback (most recent call last):
+  File "/mnt/h/OneDrive/RelationalMathematics/ArcOrder/arcgap/atlas/atlas_dual.py", line 357, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/h/OneDrive/RelationalMathematics/ArcOrder/arcgap/atlas/atlas_dual.py", line 317, in main
+    pc = prior(PRIOR_CPU, a.floor) * (a.cpu_threads or len(cpu_cpus)) / 24
+               ^^^^^^^^^
+NameError: name 'PRIOR_CPU' is not defined. Did you mean: 'PRIOR_GPU'?
+Traceback (most recent call last):
+  File "/mnt/h/OneDrive/RelationalMathematics/ArcOrder/arcgap/atlas/atlas_dual.py", line 357, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/h/OneDrive/RelationalMathematics/ArcOrder/arcgap/atlas/atlas_dual.py", line 317, in main
+    pc = prior(PRIOR_CPU, a.floor) * (a.cpu_threads or len(cpu_cpus)) / 24
+               ^^^^^^^^^
+NameError: name 'PRIOR_CPU' is not defined. Did you mean: 'PRIOR_GPU'?
+floor 28: 0 windows in A, 0 in B, 0 in both, 0 identical, 0 differ, 0 only in A, 0 only in B
+
+######## 3. GPU run length: arcgap_sieve alone, one run, count only
+floor 22, one run of 3.000e+10: GPU time 1.80 s -> 16.667 G/s, 592205046 primes
+floor 22, one run of 1.000e+11: GPU time 4.44 s -> 22.523 G/s, 1974057086 primes
+floor 22, one run of 2.000e+11: GPU time 8.56 s -> 23.364 G/s, 3948160838 primes
+floor 22, one run of 2.840e+11: GPU time 12.09 s -> 23.492 G/s, 5606779266 primes
+floor 25, one run of 3.000e+10: GPU time 5.58 s -> 5.376 G/s, 521206283 primes
+floor 25, one run of 1.000e+11: GPU time 14.54 s -> 6.878 G/s, 1737208297 primes
+floor 25, one run of 2.000e+11: GPU time 25.50 s -> 7.843 G/s, 3474385111 primes
+floor 25, one run of 2.835e+11: GPU time 33.60 s -> 8.438 G/s, 4925188049 primes
+floor 28, one run of 3.000e+10: GPU time 65.87 s -> 0.455 G/s, 465327758 primes
+floor 28, one run of 1.000e+11: GPU time 68.18 s -> 1.467 G/s, 1551074651 primes
+floor 28, one run of 2.000e+11: GPU time 71.88 s -> 2.782 G/s, 3102096554 primes
+floor 28, one run of 2.810e+11: GPU time 123.01 s -> 2.284 G/s, 4358192256 primes
+
+######## 4. count only, 1e12 numbers: GPU alone and dual (queue)
+
+-- --portal /tmp/atlas_dual_bench --floor 22 --first 0 --last 99999 --mode gpu --write 0
+Traceback (most recent call last):
+  File "/mnt/h/OneDrive/RelationalMathematics/ArcOrder/arcgap/atlas/atlas_dual.py", line 357, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/h/OneDrive/RelationalMathematics/ArcOrder/arcgap/atlas/atlas_dual.py", line 317, in main
+    pc = prior(PRIOR_CPU, a.floor) * (a.cpu_threads or len(cpu_cpus)) / 24
+               ^^^^^^^^^
+NameError: name 'PRIOR_CPU' is not defined. Did you mean: 'PRIOR_GPU'?
+
+-- --portal /tmp/atlas_dual_bench --floor 22 --first 0 --last 99999 --mode dual --write 0
+Traceback (most recent call last):
+  File "/mnt/h/OneDrive/RelationalMathematics/ArcOrder/arcgap/atlas/atlas_dual.py", line 357, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/h/OneDrive/RelationalMathematics/ArcOrder/arcgap/atlas/atlas_dual.py", line 317, in main
+    pc = prior(PRIOR_CPU, a.floor) * (a.cpu_threads or len(cpu_cpus)) / 24
+               ^^^^^^^^^
+NameError: name 'PRIOR_CPU' is not defined. Did you mean: 'PRIOR_GPU'?
+
+-- --portal /tmp/atlas_dual_bench --floor 25 --first 0 --last 99999 --mode gpu --write 0
+Traceback (most recent call last):
+  File "/mnt/h/OneDrive/RelationalMathematics/ArcOrder/arcgap/atlas/atlas_dual.py", line 357, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/h/OneDrive/RelationalMathematics/ArcOrder/arcgap/atlas/atlas_dual.py", line 317, in main
+    pc = prior(PRIOR_CPU, a.floor) * (a.cpu_threads or len(cpu_cpus)) / 24
+               ^^^^^^^^^
+NameError: name 'PRIOR_CPU' is not defined. Did you mean: 'PRIOR_GPU'?
+
+-- --portal /tmp/atlas_dual_bench --floor 25 --first 0 --last 99999 --mode dual --write 0
+Traceback (most recent call last):
+  File "/mnt/h/OneDrive/RelationalMathematics/ArcOrder/arcgap/atlas/atlas_dual.py", line 357, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/h/OneDrive/RelationalMathematics/ArcOrder/arcgap/atlas/atlas_dual.py", line 317, in main
+    pc = prior(PRIOR_CPU, a.floor) * (a.cpu_threads or len(cpu_cpus)) / 24
+               ^^^^^^^^^
+NameError: name 'PRIOR_CPU' is not defined. Did you mean: 'PRIOR_GPU'?
+
+-- --portal /tmp/atlas_dual_bench --floor 28 --first 0 --last 99999 --mode gpu --write 0
+Traceback (most recent call last):
+  File "/mnt/h/OneDrive/RelationalMathematics/ArcOrder/arcgap/atlas/atlas_dual.py", line 357, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/h/OneDrive/RelationalMathematics/ArcOrder/arcgap/atlas/atlas_dual.py", line 317, in main
+    pc = prior(PRIOR_CPU, a.floor) * (a.cpu_threads or len(cpu_cpus)) / 24
+               ^^^^^^^^^
+NameError: name 'PRIOR_CPU' is not defined. Did you mean: 'PRIOR_GPU'?
+
+-- --portal /tmp/atlas_dual_bench --floor 28 --first 0 --last 99999 --mode dual --write 0
+Traceback (most recent call last):
+  File "/mnt/h/OneDrive/RelationalMathematics/ArcOrder/arcgap/atlas/atlas_dual.py", line 357, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/h/OneDrive/RelationalMathematics/ArcOrder/arcgap/atlas/atlas_dual.py", line 317, in main
+    pc = prior(PRIOR_CPU, a.floor) * (a.cpu_threads or len(cpu_cpus)) / 24
+               ^^^^^^^^^
+NameError: name 'PRIOR_CPU' is not defined. Did you mean: 'PRIOR_GPU'?
+
+######## 5. with files: floor 25, 3e11 numbers, dual (queue)
+
+-- --portal /tmp/atlas_dual_bench --floor 25 --first 0 --last 29999 --mode dual --write 1
+Traceback (most recent call last):
+  File "/mnt/h/OneDrive/RelationalMathematics/ArcOrder/arcgap/atlas/atlas_dual.py", line 357, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/h/OneDrive/RelationalMathematics/ArcOrder/arcgap/atlas/atlas_dual.py", line 317, in main
+    pc = prior(PRIOR_CPU, a.floor) * (a.cpu_threads or len(cpu_cpus)) / 24
+               ^^^^^^^^^
+NameError: name 'PRIOR_CPU' is not defined. Did you mean: 'PRIOR_GPU'?
+== finished Fri Nov 27 15:01:44 CET 2026
+== started Fri Nov 27 15:07:19 CET 2026
+CPU NODE SOCKET CORE L1d:L1i:L2:L3 ONLINE
+  0    0      0    0 0:0:0:0          yes
+  1    0      0    0 0:0:0:0          yes
+  2    0      0    1 1:1:1:0          yes
+  3    0      0    1 1:1:1:0          yes
+  4    0      0    2 2:2:2:0          yes
+  5    0      0    2 2:2:2:0          yes
+  6    0      0    3 3:3:3:0          yes
+  7    0      0    3 3:3:3:0          yes
+  8    0      0    4 4:4:4:0          yes
+  9    0      0    4 4:4:4:0          yes
+ 10    0      0    5 5:5:5:0          yes
+ 11    0      0    5 5:5:5:0          yes
+ 12    0      0    6 6:6:6:0          yes
+ 13    0      0    6 6:6:6:0          yes
+ 14    0      0    7 7:7:7:0          yes
+ 15    0      0    7 7:7:7:0          yes
+ 16    0      0    8 8:8:8:0          yes
+ 17    0      0    8 8:8:8:0          yes
+ 18    0      0    9 9:9:9:0          yes
+ 19    0      0    9 9:9:9:0          yes
+ 20    0      0   10 10:10:10:0       yes
+ 21    0      0   10 10:10:10:0       yes
+ 22    0      0   11 11:11:11:0       yes
+ 23    0      0   11 11:11:11:0       yes
+               total        used        free      shared  buff/cache   available
+Mem:              47           1          44           0           1          45
+Swap:             48           0          48
+Filesystem      Size  Used Avail Use% Mounted on
+none             24G     0   24G   0% /dev/shm
+tmpfs            24G   56K   24G   1% /tmp
+name, memory.total [MiB], memory.free [MiB]
+NVIDIA GeForce RTX 5070, 12227 MiB, 10398 MiB
+built bin/arcgap_search, bin/arcgap_sieve (sm_120)
+
+######## 1. same windows from the GPU path and from prime_sieve_v7_4.py (floor 25, 0..2999)
+[gpu] windows 0..2999: sieve 5.56 s (5.396 G/s), 521,206,283 primes, 6.89 s in all
+[=] gpu: 1 chunks, 3.000e+10 numbers (100%), 521,206,283 primes
+[=] gpu: 3.000e+10 numbers in 9.9 s wall -> 3.035 G numbers/s, 521,206,283 primes
+[cpu] windows 0..2999: sieve 28.29 s (1.060 G/s), 521,206,283 primes, 30.85 s in all
+[=] cpu: 1 chunks, 3.000e+10 numbers (100%), 521,206,283 primes
+[=] cpu: 3.000e+10 numbers in 30.9 s wall -> 0.972 G numbers/s, 521,206,283 primes
+floor 25: 3000 windows in A, 3000 in B, 3000 in both, 3000 identical, 0 differ, 0 only in A, 0 only in B
+
+######## 2. the same for one long GPU run (floor 28, 0..9999 = 1e11 numbers)
+[gpu] windows 0..9999: sieve 68.17 s (1.467 G/s), 1,551,074,651 primes, 71.98 s in all
+[=] gpu: 1 chunks, 1.000e+11 numbers (100%), 1,551,074,651 primes
+[=] gpu: 1.000e+11 numbers in 80.7 s wall -> 1.239 G numbers/s, 1,551,074,651 primes
+[cpu] windows 0..9999: sieve 215.15 s (0.465 G/s), 1,551,074,651 primes, 223.23 s in all
+[=] cpu: 1 chunks, 1.000e+11 numbers (100%), 1,551,074,651 primes
+[=] cpu: 1.000e+11 numbers in 223.2 s wall -> 0.448 G numbers/s, 1,551,074,651 primes
+floor 28: 10000 windows in A, 10000 in B, 10000 in both, 10000 identical, 0 differ, 0 only in A, 0 only in B
+
+######## 4. count only, 1e12 numbers: GPU alone and dual (queue)
+
+-- --portal /tmp/atlas_dual_bench --floor 22 --first 0 --last 99999 --mode gpu --write 0
+[*] floor 22, windows 0..99999 (1.000e+12 numbers), mode gpu (queue, pieces GPU 20000, CPU 10000 windows), write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[gpu] windows 0..19999: sieve 8.56 s (23.364 G/s), 3,948,160,838 primes, 8.96 s in all
+[gpu] windows 20000..39999: sieve 8.56 s (23.364 G/s), 3,948,162,338 primes, 8.98 s in all
+[gpu] windows 40000..59999: sieve 8.57 s (23.337 G/s), 3,948,117,083 primes, 8.96 s in all
+[gpu] windows 60000..79999: sieve 8.57 s (23.337 G/s), 3,948,118,814 primes, 8.94 s in all
+[gpu] windows 80000..99999: sieve 8.57 s (23.337 G/s), 3,948,149,559 primes, 8.94 s in all
+[=] gpu: 5 chunks, 1.000e+12 numbers (100%), 19,740,708,632 primes
+[=] gpu: 1.000e+12 numbers in 44.9 s wall -> 22.265 G numbers/s, 19,740,708,632 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 22 --first 0 --last 99999 --mode dual --write 0
+[*] floor 22, windows 0..99999 (1.000e+12 numbers), mode dual (queue, pieces GPU 20000, CPU 10000 windows), write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[gpu] windows 10000..29999: sieve 8.59 s (23.283 G/s), 3,948,211,131 primes, 9.26 s in all
+[gpu] windows 30000..49999: sieve 8.57 s (23.337 G/s), 3,948,121,023 primes, 9.11 s in all
+[cpu] windows 0..9999: sieve 17.75 s (5.634 G/s), 1,974,057,086 primes, 19.45 s in all
+[gpu] windows 50000..69999: sieve 8.61 s (23.229 G/s), 3,948,087,975 primes, 9.09 s in all
+[gpu] windows 79134..99133: sieve 8.57 s (23.337 G/s), 3,948,158,781 primes, 9.36 s in all
+[gpu] windows 99134..99999: sieve 0.80 s (10.825 G/s), 170,946,899 primes, 1.13 s in all
+[cpu] windows 70000..79133: sieve 17.98 s (5.080 G/s), 1,803,125,737 primes, 19.60 s in all
+[=] gpu: 5 chunks, 8.087e+11 numbers (81%), 15,963,525,809 primes
+[=] cpu: 2 chunks, 1.913e+11 numbers (19%), 3,777,182,823 primes
+[=] dual: 1.000e+12 numbers in 39.1 s wall -> 25.606 G numbers/s, 19,740,708,632 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 25 --first 0 --last 99999 --mode gpu --write 0
+[*] floor 25, windows 0..99999 (1.000e+12 numbers), mode gpu (queue, pieces GPU 20000, CPU 10000 windows), write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[gpu] windows 0..19999: sieve 25.50 s (7.843 G/s), 3,474,385,111 primes, 25.89 s in all
+[gpu] windows 20000..39999: sieve 25.49 s (7.846 G/s), 3,474,323,318 primes, 25.86 s in all
+[gpu] windows 40000..59999: sieve 25.49 s (7.846 G/s), 3,474,397,469 primes, 25.86 s in all
+[gpu] windows 60000..79999: sieve 25.50 s (7.843 G/s), 3,474,404,735 primes, 25.87 s in all
+[gpu] windows 80000..99999: sieve 25.50 s (7.843 G/s), 3,474,385,359 primes, 25.86 s in all
+[=] gpu: 5 chunks, 1.000e+12 numbers (100%), 17,371,895,992 primes
+[=] gpu: 1.000e+12 numbers in 129.5 s wall -> 7.722 G numbers/s, 17,371,895,992 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 25 --first 0 --last 99999 --mode dual --write 0
+[*] floor 25, windows 0..99999 (1.000e+12 numbers), mode dual (queue, pieces GPU 20000, CPU 10000 windows), write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[gpu] windows 10000..29999: sieve 25.56 s (7.825 G/s), 3,474,327,095 primes, 26.28 s in all
+[gpu] windows 30000..49999: sieve 25.53 s (7.834 G/s), 3,474,331,393 primes, 26.20 s in all
+[cpu] windows 0..9999: sieve 62.42 s (1.602 G/s), 1,737,208,297 primes, 64.09 s in all
+[gpu] windows 50000..69999: sieve 25.57 s (7.822 G/s), 3,474,433,255 primes, 26.19 s in all
+[gpu] windows 77003..97002: sieve 25.56 s (7.825 G/s), 3,474,358,200 primes, 26.16 s in all
+[gpu] windows 97003..99999: sieve 5.57 s (5.381 G/s), 520,647,694 primes, 5.97 s in all
+[cpu] windows 70000..77002: sieve 50.40 s (1.389 G/s), 1,216,590,058 primes, 51.70 s in all
+[=] gpu: 5 chunks, 8.300e+11 numbers (83%), 14,418,097,637 primes
+[=] cpu: 2 chunks, 1.700e+11 numbers (17%), 2,953,798,355 primes
+[=] dual: 1.000e+12 numbers in 115.8 s wall -> 8.636 G numbers/s, 17,371,895,992 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 28 --first 0 --last 99999 --mode gpu --write 0
+[*] floor 28, windows 0..99999 (1.000e+12 numbers), mode gpu (queue, pieces GPU 20000, CPU 10000 windows), write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[gpu] windows 0..19999: sieve 71.87 s (2.783 G/s), 3,102,096,554 primes, 72.31 s in all
+[gpu] windows 20000..39999: sieve 71.88 s (2.782 G/s), 3,102,190,483 primes, 72.29 s in all
+[gpu] windows 40000..59999: sieve 71.89 s (2.782 G/s), 3,102,084,899 primes, 72.32 s in all
+[gpu] windows 60000..79999: sieve 71.88 s (2.782 G/s), 3,102,100,970 primes, 72.30 s in all
+[gpu] windows 80000..99999: sieve 71.90 s (2.782 G/s), 3,102,080,069 primes, 72.32 s in all
+[=] gpu: 5 chunks, 1.000e+12 numbers (100%), 15,510,552,975 primes
+[=] gpu: 1.000e+12 numbers in 361.7 s wall -> 2.765 G numbers/s, 15,510,552,975 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 28 --first 0 --last 99999 --mode dual --write 0
+[*] floor 28, windows 0..99999 (1.000e+12 numbers), mode dual (queue, pieces GPU 20000, CPU 10000 windows), write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[gpu] windows 10000..29999: sieve 72.05 s (2.776 G/s), 3,102,103,749 primes, 72.84 s in all
+[gpu] windows 30000..49999: sieve 71.99 s (2.778 G/s), 3,102,191,439 primes, 72.66 s in all
+[gpu] windows 50000..69999: sieve 71.95 s (2.780 G/s), 3,102,041,226 primes, 72.62 s in all
+[cpu] windows 0..9999: sieve 225.32 s (0.444 G/s), 1,551,074,651 primes, 227.00 s in all
+[gpu] windows 70000..89999: sieve 72.18 s (2.771 G/s), 3,102,127,244 primes, 72.84 s in all
+[gpu] windows 93805..99999: sieve 67.29 s (0.921 G/s), 960,845,275 primes, 67.85 s in all
+[cpu] windows 90000..93804: sieve 167.87 s (0.227 G/s), 590,169,391 primes, 168.66 s in all
+[=] gpu: 5 chunks, 8.620e+11 numbers (86%), 13,369,308,933 primes
+[=] cpu: 2 chunks, 1.380e+11 numbers (14%), 2,141,244,042 primes
+[=] dual: 1.000e+12 numbers in 395.7 s wall -> 2.527 G numbers/s, 15,510,552,975 primes
+
+######## 5. with files: floor 25, 3e11 numbers, dual (queue)
+
+-- --portal /tmp/atlas_dual_bench --floor 25 --first 0 --last 29999 --mode dual --write 1
+[*] floor 25, windows 0..29999 (3.000e+11 numbers), mode dual (queue, pieces GPU 20000, CPU 10000 windows), write 1; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[gpu] windows 5295..25294: sieve 25.54 s (7.831 G/s), 3,474,264,945 primes, 36.98 s in all
+[cpu] windows 0..5294: sieve 42.65 s (1.242 G/s), 919,911,874 primes, 48.03 s in all
+[gpu] windows 25295..29000: sieve 6.54 s (5.667 G/s), 643,816,508 primes, 8.41 s in all
+[gpu] windows 29001..29815: sieve 4.00 s (2.038 G/s), 141,574,548 primes, 4.86 s in all
+[gpu] windows 29816..29999: sieve 3.52 s (0.523 G/s), 31,967,517 primes, 3.97 s in all
+[=] gpu: 4 chunks, 2.470e+11 numbers (82%), 4,291,623,518 primes
+[=] cpu: 1 chunks, 5.295e+10 numbers (18%), 919,911,874 primes
+[=] dual: 3.000e+11 numbers in 76.3 s wall -> 3.932 G numbers/s, 5,211,535,392 primes
+== finished Fri Nov 27 15:32:41 CET 2026
+== started Fri Nov 27 16:18:13 CET 2026
+CPU NODE SOCKET CORE L1d:L1i:L2:L3 ONLINE
+  0    0      0    0 0:0:0:0          yes
+  1    0      0    0 0:0:0:0          yes
+  2    0      0    1 1:1:1:0          yes
+  3    0      0    1 1:1:1:0          yes
+  4    0      0    2 2:2:2:0          yes
+  5    0      0    2 2:2:2:0          yes
+  6    0      0    3 3:3:3:0          yes
+  7    0      0    3 3:3:3:0          yes
+  8    0      0    4 4:4:4:0          yes
+  9    0      0    4 4:4:4:0          yes
+ 10    0      0    5 5:5:5:0          yes
+ 11    0      0    5 5:5:5:0          yes
+ 12    0      0    6 6:6:6:0          yes
+ 13    0      0    6 6:6:6:0          yes
+ 14    0      0    7 7:7:7:0          yes
+ 15    0      0    7 7:7:7:0          yes
+ 16    0      0    8 8:8:8:0          yes
+ 17    0      0    8 8:8:8:0          yes
+ 18    0      0    9 9:9:9:0          yes
+ 19    0      0    9 9:9:9:0          yes
+ 20    0      0   10 10:10:10:0       yes
+ 21    0      0   10 10:10:10:0       yes
+ 22    0      0   11 11:11:11:0       yes
+ 23    0      0   11 11:11:11:0       yes
+               total        used        free      shared  buff/cache   available
+Mem:              47           1          44           0           1          45
+Swap:             48           0          48
+Filesystem      Size  Used Avail Use% Mounted on
+none             24G     0   24G   0% /dev/shm
+tmpfs            24G   56K   24G   1% /tmp
+name, memory.total [MiB], memory.free [MiB]
+NVIDIA GeForce RTX 5070, 12227 MiB, 9987 MiB
+built bin/arcgap_search, bin/arcgap_sieve (sm_120)
+
+######## 1. same windows from the GPU path and from prime_sieve_v7_4.py (floor 25, 0..2999)
+[gpu] windows 0..2999: sieve 5.57 s (5.386 G/s), 521,206,283 primes, 6.90 s in all
+[=] gpu: 1 chunks, 3.000e+10 numbers (100%), 521,206,283 primes
+[=] gpu: 3.000e+10 numbers in 9.8 s wall -> 3.075 G numbers/s, 521,206,283 primes
+[cpu] windows 0..2999: sieve 28.82 s (1.041 G/s), 521,206,283 primes, 31.34 s in all
+[=] cpu: 1 chunks, 3.000e+10 numbers (100%), 521,206,283 primes
+[=] cpu: 3.000e+10 numbers in 31.3 s wall -> 0.957 G numbers/s, 521,206,283 primes
+floor 25: 3000 windows in A, 3000 in B, 3000 in both, 3000 identical, 0 differ, 0 only in A, 0 only in B
+
+######## 3b. floor 28: one GPU run of 2.0 .. 2.8e11, count only
+-- one run of 200000000000
+[*] arcgap_sieve v0.12 on NVIDIA GeForce RTX 5070 (48 SMs, 12.8 GB, 10.4 GB free)
+[*] range [10000000000000000000000000000, 10000000000000000200000000000), 1 run(s) of 200000471040 numbers, min gap 1000000000, small primes < 65536, gear on (block factor auto, cost ratio 1280)
+[+] run 1/1: small 0.262 s, classic 25.722 s (gen 10.360, mark 15.269, 49.60G marks; primes 65536..1626095091850), gear 45.855 s (q 1626095091850..100000000000001, f* 3.93, 2.79G blocks, 1.81e+03G candidates, 220G landings), scan 0.055 s | 2.78 G/s | primes 3102096554, gaps >= 1000000000 so far 0
+GPU time            71.89 s (2.78 G numbers/s): small 0.26, classic 25.72, gear 45.86, scan 0.05
+-- one run of 220000000000
+[*] arcgap_sieve v0.12 on NVIDIA GeForce RTX 5070 (48 SMs, 12.8 GB, 10.4 GB free)
+[*] range [10000000000000000000000000000, 10000000000000000220000000000), 1 run(s) of 220000419840 numbers, min gap 1000000000, small primes < 65536, gear on (block factor auto, cost ratio 1280)
+[+] run 1/1: small 0.292 s, classic 27.141 s (gen 10.709, mark 16.350, 54.61G marks; primes 65536..1666095091870), gear 45.194 s (q 1666095091870..100000000000001, f* 3.75, 2.77G blocks, 1.82e+03G candidates, 240G landings), scan 0.060 s | 3.03 G/s | primes 3412309862, gaps >= 1000000000 so far 0
+GPU time            72.69 s (3.03 G numbers/s): small 0.29, classic 27.14, gear 45.19, scan 0.06
+-- one run of 240000000000
+[*] arcgap_sieve v0.12 on NVIDIA GeForce RTX 5070 (48 SMs, 12.8 GB, 10.4 GB free)
+[*] range [10000000000000000000000000000, 10000000000000000240000000000), 1 run(s) of 240000368640 numbers, min gap 1000000000, small primes < 65536, gear on (block factor auto, cost ratio 1280)
+[+] run 1/1: small 0.322 s, classic 28.591 s (gen 11.071, mark 17.439, 59.63G marks; primes 65536..1706095091890), gear 44.532 s (q 1706095091890..100000000000001, f* 3.59, 2.75G blocks, 1.83e+03G candidates, 261G landings), scan 0.065 s | 3.26 G/s | primes 3722529263, gaps >= 1000000000 so far 0
+GPU time            73.51 s (3.26 G numbers/s): small 0.32, classic 28.59, gear 44.53, scan 0.07
+-- one run of 260000000000
+[*] arcgap_sieve v0.12 on NVIDIA GeForce RTX 5070 (48 SMs, 12.8 GB, 10.4 GB free)
+[*] range [10000000000000000000000000000, 10000000000000000260000000000), 1 run(s) of 260000317440 numbers, min gap 1000000000, small primes < 65536, gear on (block factor auto, cost ratio 1280)
+[+] run 1/1: small 0.351 s, classic 30.055 s (gen 11.435, mark 18.538, 64.66G marks; primes 65536..1746095091850), gear 44.626 s (q 1746095091850..100000000000001, f* 3.45, 2.73G blocks, 1.85e+03G candidates, 281G landings), scan 0.071 s | 3.46 G/s | primes 4032747606, gaps >= 1000000000 so far 0
+GPU time            75.10 s (3.46 G numbers/s): small 0.35, classic 30.06, gear 44.63, scan 0.07
+-- one run of 280000000000
+[*] arcgap_sieve v0.12 on NVIDIA GeForce RTX 5070 (48 SMs, 12.8 GB, 10.4 GB free)
+[*] range [10000000000000000000000000000, 10000000000000000280000000000), 1 run(s) of 280000266240 numbers, min gap 1000000000, small primes < 65536, gear on (block factor auto, cost ratio 1280)
+[+] run 1/1: small 0.381 s, classic 31.606 s (gen 11.839, mark 19.686, 69.69G marks; primes 65536..1786095091870), gear 90.287 s (q 1786095091870..100000000000001, f* 3.32, 2.72G blocks, 1.86e+03G candidates, 301G landings), scan 0.076 s | 2.29 G/s | primes 4342950156, gaps >= 1000000000 so far 0
+GPU time            122.35 s (2.29 G numbers/s): small 0.38, classic 31.61, gear 90.29, scan 0.08
+
+######## 4. count only, 1e12 numbers: GPU alone and dual (queue)
+
+-- --portal /tmp/atlas_dual_bench --floor 22 --first 0 --last 99999 --mode gpu --write 0
+[*] floor 22, windows 0..99999 (1.000e+12 numbers), mode gpu (queue, pieces GPU 20000, CPU 10000 windows), write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[gpu] windows 0..19999: sieve 8.56 s (23.364 G/s), 3,948,160,838 primes, 8.93 s in all
+[gpu] windows 20000..39999: sieve 8.57 s (23.337 G/s), 3,948,162,338 primes, 8.93 s in all
+[gpu] windows 40000..59999: sieve 8.57 s (23.337 G/s), 3,948,117,083 primes, 8.93 s in all
+[gpu] windows 60000..79999: sieve 8.57 s (23.337 G/s), 3,948,118,814 primes, 8.94 s in all
+[gpu] windows 80000..99999: sieve 8.57 s (23.337 G/s), 3,948,149,559 primes, 8.93 s in all
+[=] gpu: 5 chunks, 1.000e+12 numbers (100%), 19,740,708,632 primes
+[=] gpu: 1.000e+12 numbers in 44.8 s wall -> 22.320 G numbers/s, 19,740,708,632 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 22 --first 0 --last 99999 --mode dual --write 0
+[*] floor 22, windows 0..99999 (1.000e+12 numbers), mode dual (queue, pieces GPU 20000, CPU 10000 windows), write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[gpu] windows 9500..25699: sieve 7.06 s (22.946 G/s), 3,198,064,823 primes, 7.73 s in all
+[gpu] windows 25700..41774: sieve 6.94 s (23.163 G/s), 3,173,287,566 primes, 7.55 s in all
+[cpu] windows 0..9499: sieve 17.46 s (5.441 G/s), 1,875,348,521 primes, 19.15 s in all
+[gpu] windows 41775..57849: sieve 6.97 s (23.063 G/s), 3,173,316,074 primes, 7.52 s in all
+[gpu] windows 67333..83666: sieve 7.07 s (23.103 G/s), 3,224,410,365 primes, 7.94 s in all
+[gpu] windows 83667..99999: sieve 7.06 s (23.135 G/s), 3,224,276,091 primes, 7.72 s in all
+[cpu] windows 57850..67332: sieve 20.34 s (4.662 G/s), 1,872,005,192 primes, 22.01 s in all
+[=] gpu: 5 chunks, 8.102e+11 numbers (81%), 15,993,354,919 primes
+[=] cpu: 2 chunks, 1.898e+11 numbers (19%), 3,747,353,713 primes
+[=] dual: 1.000e+12 numbers in 41.2 s wall -> 24.293 G numbers/s, 19,740,708,632 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 25 --first 0 --last 99999 --mode gpu --write 0
+[*] floor 25, windows 0..99999 (1.000e+12 numbers), mode gpu (queue, pieces GPU 20000, CPU 10000 windows), write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[gpu] windows 0..19999: sieve 25.75 s (7.767 G/s), 3,474,385,111 primes, 26.18 s in all
+[gpu] windows 20000..39999: sieve 25.59 s (7.816 G/s), 3,474,323,318 primes, 25.98 s in all
+[gpu] windows 40000..59999: sieve 25.59 s (7.816 G/s), 3,474,397,469 primes, 25.98 s in all
+[gpu] windows 60000..79999: sieve 25.60 s (7.812 G/s), 3,474,404,735 primes, 26.00 s in all
+[gpu] windows 80000..99999: sieve 25.57 s (7.822 G/s), 3,474,385,359 primes, 25.94 s in all
+[=] gpu: 5 chunks, 1.000e+12 numbers (100%), 17,371,895,992 primes
+[=] gpu: 1.000e+12 numbers in 130.2 s wall -> 7.679 G numbers/s, 17,371,895,992 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 25 --first 0 --last 99999 --mode dual --write 0
+[*] floor 25, windows 0..99999 (1.000e+12 numbers), mode dual (queue, pieces GPU 20000, CPU 10000 windows), write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[gpu] windows 7875..24733: sieve 22.64 s (7.447 G/s), 2,928,660,035 primes, 23.29 s in all
+[gpu] windows 24734..41339: sieve 22.30 s (7.447 G/s), 2,884,743,309 primes, 22.93 s in all
+[cpu] windows 0..7874: sieve 54.49 s (1.445 G/s), 1,368,082,750 primes, 55.88 s in all
+[gpu] windows 41340..57911: sieve 22.07 s (7.509 G/s), 2,878,874,498 primes, 22.66 s in all
+[gpu] windows 66645..83322: sieve 22.24 s (7.499 G/s), 2,897,291,725 primes, 22.99 s in all
+[gpu] windows 83323..99999: sieve 22.18 s (7.519 G/s), 2,897,133,023 primes, 22.71 s in all
+[cpu] windows 57912..66644: sieve 59.95 s (1.457 G/s), 1,517,110,652 primes, 61.49 s in all
+[=] gpu: 5 chunks, 8.339e+11 numbers (83%), 14,486,702,590 primes
+[=] cpu: 2 chunks, 1.661e+11 numbers (17%), 2,885,193,402 primes
+[=] dual: 1.000e+12 numbers in 117.4 s wall -> 8.520 G numbers/s, 17,371,895,992 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 28 --first 0 --last 99999 --mode gpu --write 0
+[*] floor 28, windows 0..99999 (1.000e+12 numbers), mode gpu (queue, pieces GPU 20000, CPU 10000 windows), write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[gpu] windows 0..19999: sieve 71.99 s (2.778 G/s), 3,102,096,554 primes, 72.44 s in all
+[gpu] windows 20000..39999: sieve 71.92 s (2.781 G/s), 3,102,190,483 primes, 72.35 s in all
+[gpu] windows 40000..59999: sieve 72.09 s (2.774 G/s), 3,102,084,899 primes, 72.52 s in all
+[gpu] windows 60000..79999: sieve 72.03 s (2.777 G/s), 3,102,100,970 primes, 72.45 s in all
+[gpu] windows 80000..99999: sieve 71.86 s (2.783 G/s), 3,102,080,069 primes, 72.29 s in all
+[=] gpu: 5 chunks, 1.000e+12 numbers (100%), 15,510,552,975 primes
+[=] gpu: 1.000e+12 numbers in 362.2 s wall -> 2.761 G numbers/s, 15,510,552,975 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 28 --first 0 --last 99999 --mode dual --write 0
+[*] floor 28, windows 0..99999 (1.000e+12 numbers), mode dual (queue, pieces GPU 20000, CPU 10000 windows), write 0; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[gpu] windows 10000..27999: sieve 71.63 s (2.513 G/s), 2,791,875,505 primes, 72.44 s in all
+[gpu] windows 28000..45954: sieve 71.25 s (2.520 G/s), 2,785,006,922 primes, 71.90 s in all
+[gpu] windows 45955..63969: sieve 71.50 s (2.520 G/s), 2,794,182,985 primes, 72.18 s in all
+[cpu] windows 0..9999: sieve 226.61 s (0.441 G/s), 1,551,074,651 primes, 228.39 s in all
+[gpu] windows 63970..81939: sieve 71.66 s (2.508 G/s), 2,787,248,522 primes, 72.26 s in all
+[gpu] windows 81940..99999: sieve 71.26 s (2.534 G/s), 2,801,164,390 primes, 71.66 s in all
+[=] gpu: 5 chunks, 9.000e+11 numbers (90%), 13,959,478,324 primes
+[=] cpu: 1 chunks, 1.000e+11 numbers (10%), 1,551,074,651 primes
+[=] dual: 1.000e+12 numbers in 360.5 s wall -> 2.774 G numbers/s, 15,510,552,975 primes
+
+######## 5. with files: floor 25, 3e11 numbers: GPU alone and dual (queue)
+
+-- --portal /tmp/atlas_dual_bench --floor 25 --first 0 --last 29999 --mode gpu --write 1
+[*] floor 25, windows 0..29999 (3.000e+11 numbers), mode gpu (queue, pieces GPU 20000, CPU 10000 windows), write 1; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[gpu] windows 0..14999: sieve 20.20 s (7.426 G/s), 2,605,808,960 primes, 25.90 s in all
+[gpu] windows 15000..29999: sieve 20.41 s (7.349 G/s), 2,605,726,432 primes, 24.49 s in all
+[=] gpu: 2 chunks, 3.000e+11 numbers (100%), 5,211,535,392 primes
+[=] gpu: 3.000e+11 numbers in 64.2 s wall -> 4.673 G numbers/s, 5,211,535,392 primes
+
+-- --portal /tmp/atlas_dual_bench --floor 25 --first 0 --last 29999 --mode dual --write 1
+[*] floor 25, windows 0..29999 (3.000e+11 numbers), mode dual (queue, pieces GPU 20000, CPU 10000 windows), write 1; GPU side on CPUs [22, 23], CPU engine on 22 CPUs
+[gpu] windows 5775..17887: sieve 17.13 s (7.071 G/s), 2,104,192,936 primes, 25.01 s in all
+[gpu] windows 17888..29999: sieve 17.22 s (7.034 G/s), 2,104,048,752 primes, 24.36 s in all
+[cpu] windows 0..5774: sieve 46.64 s (1.238 G/s), 1,003,293,704 primes, 52.33 s in all
+[=] gpu: 2 chunks, 2.422e+11 numbers (81%), 4,208,241,688 primes
+[=] cpu: 1 chunks, 5.775e+10 numbers (19%), 1,003,293,704 primes
+[=] dual: 3.000e+11 numbers in 62.6 s wall -> 4.790 G numbers/s, 5,211,535,392 primes
+== finished Fri Nov 27 16:45:49 CET 2026

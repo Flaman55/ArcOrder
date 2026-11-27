@@ -1,0 +1,5 @@
+arcgap_search: [100000000000000000000000, 100000000100000000000000), gaps >= 1086
+search     numbers 1.000e+14  sieve and walk overlapped, wall 470.045 s  total 212.746 G numbers/s  tests 2.665e+11 (1 per 375 numbers, 5.670e+08 tests/s)  launches 117958
+  gaps >= 1086: 446, ends failing 13-base MR: 0, walks off the buffer: 0 (13-base MR of the ends on the CPU: 0.502 s)
+  verdict: every gap listed is proved (ends prime by 13-base MR, a proof below 3.317e24; inner numbers composite by a sieve factor or a failed Fermat test)
+  completeness (no gap >= 1086 missed): not checked; --certify proves it

@@ -1,0 +1,9 @@
+arcgap_sieve v0.13
+range               [100000000000000000000000000, 100000000000001000000000000)
+numbers             1000000000000
+primes              16703663321
+gaps                16703663320
+gaps >= 1228        1
+largest gap         1518 after 100000000000000097463842039
+GPU time            164.89 s (6.06 G numbers/s): small 1.33, classic 70.39, gear 92.89, scan 0.28
+wall time (this session) 165.0 s

@@ -1,0 +1,16 @@
+[*] arcgap_sieve v0.13 on NVIDIA GeForce RTX 5070 (48 SMs, 12.8 GB, 10.4 GB free)
+[*] range [100000000000000000000, 100000001000000000000), 4 run(s) of 250000834560 numbers, min gap 946, small primes < 65536, gear on (block factor auto, cost ratio 1280)
+[+] run 1/4: small 0.336 s, classic 6.960 s (gen 0.013, mark 6.946, 48.69G marks; primes 65536..10000000013), gear 0.000 s (q -..10000000013, f* 0.16, 0G blocks, 0G candidates, 0G landings), scan 0.078 s | 33.90 G/s | primes 5428767200, gaps >= 946 so far 0
+[+] run 2/4: small 0.332 s, classic 6.905 s (gen 0.013, mark 6.891, 48.69G marks; primes 65536..10000000026), gear 0.000 s (q -..10000000026, f* 0.16, 0G blocks, 0G candidates, 0G landings), scan 0.078 s | 34.18 G/s | primes 5428745580, gaps >= 946 so far 0
+[+] run 3/4: small 0.332 s, classic 6.953 s (gen 0.013, mark 6.939, 48.69G marks; primes 65536..10000000038), gear 0.000 s (q -..10000000038, f* 0.16, 0G blocks, 0G candidates, 0G landings), scan 0.078 s | 33.95 G/s | primes 5428648020, gaps >= 946 so far 2
+[+] run 4/4: small 0.332 s, classic 7.011 s (gen 0.013, mark 6.997, 48.69G marks; primes 65536..10000000050), gear 0.000 s (q -..10000000050, f* 0.16, 0G blocks, 0G candidates, 0G landings), scan 0.078 s | 33.69 G/s | primes 5428601093, gaps >= 946 so far 2
+
+arcgap_sieve v0.13
+range               [100000000000000000000, 100000001000000000000)
+numbers             1000000000000
+primes              21714761893
+gaps                21714761892
+gaps >= 946         2
+largest gap         1026 after 100000000603345151693
+GPU time            29.47 s (33.93 G numbers/s): small 1.33, classic 27.83, gear 0.00, scan 0.31
+wall time (this session) 29.5 s

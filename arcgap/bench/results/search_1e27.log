@@ -1,0 +1,5 @@
+arcgap_search: [1000000000000000000000000000, 1000000000000100000000000000), gaps >= 1276
+search     numbers 1.000e+14  sieve and walk overlapped, wall 534.227 s  total 187.186 G numbers/s  tests 2.698e+11 (1 per 371 numbers, 5.050e+08 tests/s)  launches 127229
+  gaps >= 1276: 445, ends failing 13-base MR: 0, walks off the buffer: 0 (13-base MR of the ends on the CPU: 1.619 s)
+  verdict: ends are 13-base MR probable primes only (no proof above 3.317e24); inner numbers composite by a sieve factor or a failed Fermat test
+  completeness (no gap >= 1276 missed): not checked; above 3.317e24 only arcgap_sieve (exact sieve) proves it

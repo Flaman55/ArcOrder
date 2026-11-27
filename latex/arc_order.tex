@@ -94,12 +94,16 @@ Riemann Hypothesis.
 
 \section{Use for prime gaps}
 
-The scripts of the repository (\texttt{scripts/}) use the same vocabulary for an exact search for
-prime gaps: a range is sieved in runs, the large sieving primes are placed arc by arc (the jump gear
-of PrimeAtlas, proved in GearProof), and the gaps are read off the sieve without primality tests.
-Further scripts study which residue classes of a small modulus a gap can start in, and which numbers
-cover the inner points of a gap. They are research tools; their results are not part of the
-formalization.
+ArcGap (\texttt{arcgap/} in the repository) uses the same vocabulary for prime gaps on the GPU.
+Its exact sieve takes a range in runs; the large sieving primes are placed arc by arc (the jump
+gear of PrimeAtlas, proved in GearProof), and the gaps are read off the sieve without primality
+tests, so the gap list is exact and complete at any height. A jump-walk search finds the same
+gaps faster, and a certified mode proves its list complete below $3.317\cdot10^{24}$ by
+deterministic Miller--Rabin. Since the gear sets up every large sieving prime once per run, a
+long run costs little more than a short one on high floors. Further scripts
+(\texttt{scripts/}) study which residue classes of a small modulus a gap can start in, and which
+numbers cover the inner points of a gap. These are research tools; their results are not part
+of the formalization.
 
 \section*{Reproducibility}
 Lean v4.35.0, Mathlib v4.35.0; \texttt{lake exe cache get}, \texttt{lake build}. License Apache-2.0.
